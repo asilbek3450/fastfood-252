@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}sub_page{% endblock %}
+
+{% block content %}
+<!-- book section -->
+<section class="book_section layout_padding">
+  <div class="container">
+    <div class="heading_container">
+      <h2>
+        Joy Band Qilish
+      </h2>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="form_container">
+          {% if messages %}
+          <div class="messages">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+              {{ message }}
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+          <form action="{% url 'book_table' %}" method="POST">
+            {% csrf_token %}
+            <div>
+              <input type="text" class="form-control" name="name" placeholder="Ismingiz" required />
+            </div>
+            <div>
+              <input type="text" class="form-control" name="phone" placeholder="Telefon raqamingiz" required />
+            </div>
+            <div>
+              <input type="email" class="form-control" name="email" placeholder="Email manzilingiz" />
+            </div>
+            <div>
+              <select class="form-control nice-select wide" name="persons">
+                <option value="" disabled selected>
+                  Necha kishi?
+                </option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="More">Ko'proq</option>
+              </select>
+            </div>
+            <div>
+              <input type="date" class="form-control" name="date" required>
+            </div>
+            <div>
+              <input type="text" class="form-control" name="message" placeholder="Xabar" />
+            </div>
+            <div class="btn_box">
+              <button>
+                Band Qilish
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="map_container ">
+          <div id="googleMap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- end book section -->
+{% endblock %}

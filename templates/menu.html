@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}sub_page{% endblock %}
+
+{% block content %}
+<!-- food section -->
+
+<section class="food_section layout_padding">
+  <div class="container">
+    <div class="heading_container heading_center">
+      <h2>
+        Bizning Menyu
+      </h2>
+    </div>
+
+    <ul class="filters_menu">
+      <li class="active" data-filter="*">Barchasi</li>
+      {% for category in categories %}
+      <li data-filter=".{{ category.name|lower }}">{{ category.name }}</li>
+      {% endfor %}
+    </ul>
+
+    <div class="filters-content">
+      <div class="row grid">
+        {% for category in categories %}
+        {% for product in category.products.all %}
+        <div class="col-sm-6 col-lg-4 all {{ category.name|lower }}">
+          <div class="box">
+            <div>
+              <div class="img-box">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="">
+                {% else %}
+                <img src="{% static 'images/f1.png' %}" alt="">
+                {% endif %}
+              </div>
+              <div class="detail-box">
+                <h5>
+                  {{ product.name }}
+                </h5>
+                <p>
+                  {{ product.description|truncatewords:10 }}
+                </p>
+                <div class="options">
+                  <h6>
+                    ${{ product.price }}
+                  </h6>
+                  <a href="">
+                    <i class="fa fa-shopping-cart" aria-hidden="true" style="color: white;"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+    <div class="btn-box">
+      <a href="{% url 'menu' %}">
+        Ko'proq Ko'rish
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- end food section -->
+{% endblock %}

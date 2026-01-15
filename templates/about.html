@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}sub_page{% endblock %}
+
+{% block content %}
+<!-- about section -->
+
+<section class="about_section layout_padding">
+  <div class="container  ">
+
+    <div class="row">
+      <div class="col-md-6 ">
+        <div class="img-box">
+          <img src="{% static 'images/about-img.png' %}" alt="">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="detail-box">
+          <div class="heading_container">
+            <h2>
+              Biz Haqimizda
+            </h2>
+          </div>
+          <p>
+            Feane - bu shunchaki restoran emas, bu joyda siz eng mazali va sifatli taomlardan bahramand bo'lasiz.
+            Bizning oshpazlarimiz har bir taomni katta mehr va mahorat bilan tayyorlashadi.
+            Bizning maqsadimiz - har bir mijozga unutilmas ta'm va xizmatni taqdim etish.
+          </p>
+          <a href="{% url 'about' %}">
+            Ko'proq o'qish
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- end about section -->
+{% endblock %}
